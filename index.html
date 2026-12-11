@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenny Kang Portfolio</title>
+<meta name="description" content="마케터 강예진(Lenny Kang)의 웹 포트폴리오. 글로벌·퍼포먼스·브랜드 마케팅 경력과 대표 프로젝트, 개인 프로젝트를 소개합니다.">
+<meta property="og:title" content="Lenny Kang · Marketing Portfolio">
+<meta property="og:description" content="기획, 데이터, 디자인까지 국경을 넘어 성과를 만드는 올라운더 마케터 강예진입니다.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the user's own Figma "Web Portfolio" design, built 1:1 at 1440px and reflowed for smaller screens
+   IDEA: a marketer's case-study book — numbers first, then Problem → Approach → Result → Learning
+   PICTURE: PLANNING/DATA/DESIGN venn, real project photos, rebuilt charts
+   COLOUR and TYPE: brand blue #4280AB on white and #F5F8FB bands; Inter for Latin labels, Noto Sans KR for Korean
+   LAYOUT: 1200px content, 120px side gutters at 1440, full-width bands; hash routes for the 6 case studies */
+:root{color-scheme:light;--blue:#4280ab;--mid:#6fa3c8;--light:#a9cbe3;--pale:#cfe3f2;--ink:#1e2a35;--gray:#6b7785;--line:#d9e3ec;--tint:#f5f8fb;
+  --px:max(calc((100% - 1200px)/2),clamp(24px,7vw,120px));--py:clamp(64px,8.4vw,120px);--dpy:clamp(48px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.en{font-family:Inter,"Noto Sans KR",sans-serif}
+.band{padding:var(--py) var(--px)}
+.eyebrow{font:700 16px/1.2 Inter,"Noto Sans KR",sans-serif;letter-spacing:.12em;color:var(--blue);white-space:pre-wrap}
+.h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.35}
+.head{display:flex;flex-direction:column;gap:14px}
+.head .sub{font-size:18px;color:var(--gray)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.2;border:1.5px solid var(--blue);background:var(--blue);color:#fff;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--blue)}
+a.btn:hover{transform:translateY(-2px)}a.btn.ghost:hover{background:var(--blue);color:#fff}
+.btn[aria-disabled]{cursor:default}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--mid);outline-offset:3px;border-radius:8px}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px var(--px);background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,padding .2s}
+.nav.scrolled{border-color:var(--line);padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px/1.4 Inter,sans-serif;flex:none}
+.logo::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--blue)}
+.links{display:flex;gap:44px;font:500 16px/1.2 Inter,sans-serif}
+.links a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.links a:hover{color:var(--blue);border-color:var(--blue)}
+.back{font-size:16px;font-weight:500;color:var(--gray)}.back:hover{color:var(--blue)}
+.view{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){.nav{padding-block:16px;flex-wrap:wrap;row-gap:8px}.links{gap:22px;overflow-x:auto;width:100%;scrollbar-width:none;font-size:15px}.links::-webkit-scrollbar{display:none}.links a{flex:none}}
+</style>
+</head>
+<body>
+
+<!-- ============================ HOME ============================ -->
+<div id="home" class="view">
+<header class="nav" id="top">
+  <a class="logo" href="#home">Lenny Kang</a>
+  <nav class="links" aria-label="섹션">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:25px;min-height:720px;padding:110px var(--px) 111px}
+.hero .deco{position:absolute;left:-220px;top:520px;width:360px;height:360px;border-radius:50%;background:var(--pale)}
+.hero-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:28px;flex:0 1 760px}
+.hero h1{font-size:clamp(26px,4.2vw,60px);line-height:1.28;font-weight:700}
+.hero .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--gray);max-width:700px}
+.tags{font-weight:500;color:var(--blue);display:flex;flex-wrap:wrap;column-gap:13px;row-gap:4px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.venn{position:relative;flex:none;width:408px;aspect-ratio:408.38/391;container-type:inline-size;isolation:isolate}
+.venn i{position:absolute;width:63.83%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply;opacity:.88}
+.venn b{position:absolute;font:700 4.41cqw/1.22 Inter,sans-serif;white-space:nowrap;letter-spacing:.08em;color:#fff}
+@media (max-width:1240px){.hero{min-height:0;padding-block:80px}.venn{width:clamp(240px,30vw,408px)}}
+@media (max-width:860px){.hero h1{font-size:clamp(26px,7vw,40px)}.hero .lead br{display:none}.hero{flex-direction:column;align-items:stretch;gap:40px;padding-block:56px 72px}.hero-text{flex:none}.venn{width:min(320px,80%);align-self:center}.hero .deco{top:auto;bottom:-200px}}
+</style>
+<section class="hero" aria-labelledby="hero-title">
+  <span class="deco" aria-hidden="true"></span>
+  <div class="hero-text">
+    <p class="eyebrow">MARKETING PORTFOLIO  ·  2026</p>
+    <h1 id="hero-title">기획, 데이터, 디자인까지<br>국경을 넘어 성과를 만드는<br>올라운더 마케터</h1>
+    <p class="lead">뉴욕 뷰티 브랜드와 국내 유학 기업에서 3년 5개월. <br>해외 시장 개척부터 광고 운영, 콘텐츠 제작까지 직접 해 온 마케터 강예진입니다.</p>
+    <p class="tags"><span>#글로벌마케팅</span><span>#퍼포먼스마케팅</span><span>#브랜드마케팅</span><span>#콘텐츠마케팅</span></p>
+    <div class="cta">
+      <a class="btn" href="#work">작업 보기</a>
+      <a class="btn ghost" href="docs/Lenny-Kang-Portfolio.pdf" target="_blank" rel="noopener" data-file>이력서 PDF 다운로드</a>
+    </div>
+  </div>
+  <div class="venn" aria-hidden="true">
+    <i style="left:0;top:0;background:#4280ab"></i>
+    <i style="left:36.17%;top:0;background:#6fa3c8"></i>
+    <i style="left:18.09%;top:33.33%;background:#a9cbe3"></i>
+    <b style="left:5.85%;top:24.44%">PLANNING</b>
+    <b style="left:75.21%;top:24.44%">DATA</b>
+    <b style="left:41.92%;top:80%">DESIGN</b>
+  </div>
+</section>
+
+<style>
+.stats{display:flex;justify-content:space-between;gap:24px;background:var(--blue);padding:64px var(--px)}
+.stat{display:flex;flex-direction:column;gap:8px}
+.stat b{font-size:clamp(32px,3.1vw,44px);line-height:1.2;color:#fff;white-space:nowrap}
+.stat span{color:#dceaf5}
+@media (max-width:1000px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px;padding-block:48px}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats" aria-label="핵심 숫자">
+  <div class="stat"><b>1.4억</b><span>일본 시장 연 매출 (0원에서 시작)</span></div>
+  <div class="stat"><b>5,000만</b><span>국제학교 박람회 참가비 매출</span></div>
+  <div class="stat"><b>+26%</b><span>같은 예산, 일 방문자 증가</span></div>
+  <div class="stat"><b>20개국</b><span>해외 학교·벤더 파트너십</span></div>
+  <div class="stat"><b>135명</b><span>브랜드 앰배서더 운영</span></div>
+</section>
+
+<style>
+.about{display:flex;align-items:center;gap:96px}
+.about img{width:300px;height:300px;flex:none}
+.about-text{display:flex;flex-direction:column;gap:28px}
+.about-text>p{font-size:18px;line-height:1.7;color:var(--gray);max-width:820px}
+.info{display:flex;flex-wrap:wrap;gap:24px 56px}
+.info div{display:flex;flex-direction:column;gap:6px}
+.info small{font:700 14px/1.2 Inter,sans-serif;letter-spacing:.06em;color:var(--blue)}
+.info p{font-weight:500;line-height:1.5}
+@media (max-width:980px){.about{flex-direction:column;align-items:flex-start;gap:40px}.about img{width:220px;height:220px}}
+</style>
+<section class="band" id="about">
+  <div class="about">
+    <img src="img/profile.webp" width="300" height="300" alt="강예진 프로필 사진">
+    <div class="about-text">
+      <div class="head">
+        <p class="eyebrow">ABOUT</p>
+        <h2 class="h2">역량 위에 역량을 쌓아,<br>국경을 넘어 시장을 여는 마케터</h2>
+      </div>
+      <p>영어를 기본기로 미국에서 멀티미디어와 광고·PR을 공부했고, 뉴욕의 Kiss Product Inc.에서 북미 고객을 위한 SNS와 영상 콘텐츠를 만들었습니다. 한국에 돌아와 더유학에서는 데이터로 광고 채널을 바꾸고, 일본이라는 새 시장을 열고, 국제학교 박람회를 총괄했습니다. 지금은 데이터 분석 역량을 더하며 다음 단계를 준비하고 있습니다.</p>
+      <div class="info">
+        <div><small>Education</small><p>University of Nebraska at Kearney<br>Multimedia · Advertising &amp; PR</p></div>
+        <div><small>Languages</small><p>English · Japanese (basic)</p></div>
+        <div><small>Based in</small><p>Seoul, Korea</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--tint);display:flex;flex-direction:column;gap:56px}
+.tl-row{display:flex;gap:48px;padding:32px 0;border-top:1px solid var(--line)}
+.tl-row:first-child{border-top:0}
+.tl-row time{flex:none;width:200px;font:700 16px/1.5 Inter,sans-serif;color:var(--blue)}
+.tl-row h3{font-size:22px;line-height:1.4;margin-bottom:10px}
+.tl-row p{line-height:1.65;color:var(--gray);max-width:900px}
+@media (max-width:700px){.tl-row{flex-direction:column;gap:8px;padding:26px 0}.tl-row h3{font-size:19px}}
+</style>
+<section class="band exp" id="experience">
+  <div class="head">
+    <p class="eyebrow">EXPERIENCE</p>
+    <h2 class="h2">경력 3년 5개월, 두 나라에서 쌓은 마케팅</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-row"><time>2026.05 – 2026.12</time><div><h3>메가스터디IT아카데미 · K-Digital Training</h3><p>융합_데이터분석 기술을 활용한 디지털콘텐츠&amp;마케팅 기획 과정 (수료 예정)<br>GA4·GTM·BigQuery, Python·SQL, Power BI, CRM 자동화</p></div></div>
+    <div class="tl-row"><time>2023.10 – 2026.01</time><div><h3>더유학 · 마케팅팀 대리</h3><p>일본·동남아 국제학교 시장 개척, 20개국 파트너십 관리<br>퍼포먼스 광고 운영, 국제학교 박람회 마케팅 총괄</p></div></div>
+    <div class="tl-row"><time>2022.01 – 2023.01</time><div><h3>Kiss Product Inc. (New York) · Consumer Marketing Specialist</h3><p>Red by Kiss 북미 인스타그램 운영, 에이전시(Bella PR) 협업 관리<br>브랜드 앰배서더 135명 운영, B2B 광고 영상 제작</p></div></div>
+    <div class="tl-row"><time>2018 – 2021</time><div><h3>University of Nebraska at Kearney</h3><p>Multimedia 전공 · Advertising &amp; PR 부전공</p></div></div>
+  </div>
+</section>
+
+<style>
+.work{display:flex;flex-direction:column;gap:56px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:33px;align-items:stretch}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+a.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(41,77,115,.14);border-color:#c5d6e5}
+.card .thumb{height:300px;overflow:hidden;background:var(--pale)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .5s}
+a.card:hover .thumb img{transform:scale(1.03)}
+.card .body{display:flex;flex-direction:column;gap:14px;padding:32px 36px 36px;flex:1}
+.card .kicker{font:700 13px/1.2 Inter,sans-serif;letter-spacing:.1em;color:var(--blue)}
+.card h3{font-size:26px;line-height:1.35}
+.card .desc{line-height:1.65;color:var(--gray)}
+.card hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
+.card .result{font-size:22px;font-weight:700;line-height:1.35;color:var(--blue)}
+.card .meta{font-size:14px;font-weight:500;color:var(--gray)}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:440px;padding:32px;border:2px dashed var(--mid);border-radius:24px;background:var(--tint)}
+.slot i{width:64px;height:64px;border-radius:50%;background:var(--pale)}
+.slot .kicker{font:700 14px/1.2 Inter,sans-serif;letter-spacing:.1em;color:var(--blue)}
+.slot b{font-size:22px}.slot small{font-size:14px;color:var(--gray)}
+@media (min-width:1101px){.grid3 .card h3{white-space:nowrap;font-size:min(26px,2vw);letter-spacing:-.01em}}
+@media (max-width:1100px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:23px}}
+@media (max-width:800px){.grid2,.grid3{grid-template-columns:1fr}.card .thumb{height:clamp(200px,52vw,300px)}.card .body{padding:26px 24px 28px}}
+</style>
+<section class="band work" id="work">
+  <div class="head">
+    <p class="eyebrow">SELECTED WORK</p>
+    <h2 class="h2">숫자로 증명한 네 가지 프로젝트</h2>
+    <p class="sub">기획부터 실행, 결과 분석까지 직접 맡은 대표 프로젝트입니다.</p>
+  </div>
+  <div class="grid2">
+    <a class="card" href="#work-fair">
+      <div class="thumb"><img src="img/thumb-fair.jpg" alt="국제학교 박람회 현장에서 학부모와 학교 관계자가 상담하는 모습" loading="lazy"></div>
+      <div class="body"><p class="kicker">EVENT · CAMPAIGN</p><h3>국제학교 박람회 마케팅 총괄</h3>
+        <p class="desc">허수가 많던 연합 박람회를 조기유학 전문 박람회로 재기획했습니다. 13개국 77개 학교 섭외부터 광고, 쇼츠, 현장 운영까지 총괄했습니다.</p><hr>
+        <p class="result">참가비 매출 약 5,000만 원</p><p class="meta">10개국 25개 학교 · 참석률 33% → 40% · 2025.11</p></div>
+    </a>
+    <a class="card" href="#work-google">
+      <div class="thumb"><img src="img/thumb-google.jpg" alt="구글 전환 후 일 평균 방문자 +26% 꺾은선 그래프" loading="lazy"></div>
+      <div class="body"><p class="kicker">PERFORMANCE</p><h3>구글 검색광고 채널 전환</h3>
+        <p class="desc">광고 없이도 구글 유입이 더 많다는 데이터를 근거로, 같은 예산을 구글 검색광고로 옮기자고 설득했습니다.</p><hr>
+        <p class="result">일 평균 방문자 +26%</p><p class="meta">전년 같은 시기 대비 +50% · 2024.10</p></div>
+    </a>
+    <a class="card" href="#work-japan">
+      <div class="thumb"><img src="img/thumb-japan.jpg" alt="일본 학교 관계자와 함께 학교 브로셔를 들고 찍은 사진" loading="lazy"></div>
+      <div class="body"><p class="kicker">GLOBAL · NEW MARKET</p><h3>일본 국제학교 시장 개척</h3>
+        <p class="desc">교육과정과 비자 조건으로 현지 학교를 분류하고, 학생 국적 다양성을 내세운 제안으로 8개 학교와 파트너 계약을 맺었습니다.</p><hr>
+        <p class="result">연 매출 0원 → 약 1.4억 원</p><p class="meta">2025년 47명 등록 · 회사 매출의 약 10%</p></div>
+    </a>
+    <a class="card" href="#work-kiss">
+      <div class="thumb"><img src="img/thumb-kiss.jpg" alt="Red by Kiss 인스타그램 피드 콘텐츠" loading="lazy"></div>
+      <div class="body"><p class="kicker">BRAND · CONTENT</p><h3>Red by Kiss 북미 콘텐츠 운영</h3>
+        <p class="desc">신제품 중심 월간 캘린더와 에이전시 작업 기준을 설계해, 브랜드 톤을 지키며 피드를 꾸준히 운영했습니다.</p><hr>
+        <p class="result">1년간 피드 587개 운영</p><p class="meta">앰배서더 135명 · New York · 2022</p></div>
+    </a>
+  </div>
+</section>
+
+<section class="band work" id="projects" style="background:var(--tint)">
+  <div class="head">
+    <p class="eyebrow">PERSONAL PROJECTS</p>
+    <h2 class="h2">직접 기획하고 만든 개인 프로젝트</h2>
+    <p class="sub">데이터 분석과 콘텐츠 기획 역량을 보여주는 프로젝트입니다.</p>
+  </div>
+  <div class="grid3">
+    <a class="card" href="#project-kakao">
+      <div class="thumb"><img src="img/thumb-kakao.jpg" alt="핑퐁 위시리스트 이벤트 화면 일러스트" loading="lazy"></div>
+      <div class="body"><p class="kicker">PERSONAL · TEAM PM</p><h3>카카오톡 선물하기 개선 전략</h3>
+        <p class="desc">설문·랭킹 데이터로 “위시리스트는 민망하고, 랭킹은 못 믿는다”는 문제를 찾고, 핑퐁 위시리스트를 기획해 Meta 광고 A/B 테스트로 검증했습니다.</p><hr>
+        <p class="result">영상 소재 랜딩 조회율 2.7배</p><p class="meta">3인 팀 PM · GA4 · GTM · 2026.09–10</p></div>
+    </a>
+    <a class="card" href="#project-everland">
+      <div class="thumb"><img src="img/thumb-everland.jpg" alt="에버랜드 방탈출 블러드 큐브 포스터" loading="lazy"></div>
+      <div class="body"><p class="kicker">PERSONAL · TEAM PM</p><h3>에버랜드 데이터 분석</h3>
+        <p class="desc">공공·검색·리뷰 데이터로 7개 가설을 검증해 20대 이탈 원인이 ‘여가 패턴 변화’임을 찾고, 체험형 해결안을 제안했습니다.</p><hr>
+        <p class="result">가설 7개 → 핵심 원인 1개 채택</p><p class="meta">5인 팀 PM · 형태소·상관 분석 · 2026.10–11</p></div>
+    </a>
+    <div class="slot">
+      <i aria-hidden="true"></i>
+      <p class="kicker">PERSONAL PROJECT 03</p>
+      <b>개인 프로젝트 자리</b>
+      <small>썸네일 · 제목 · 한 줄 설명 · 결과를 넣어 주세요</small>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:flex;flex-direction:column;gap:56px}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.groups h3{font:700 18px/1.3 Inter,sans-serif;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--pale);color:var(--blue);font-size:14px;font-weight:500;line-height:1.2;padding:9px 16px;border-radius:999px;white-space:nowrap}
+@media (max-width:1000px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media (max-width:520px){.groups{grid-template-columns:1fr}}
+</style>
+<section class="band skills" id="skills">
+  <div class="head">
+    <p class="eyebrow">SKILLS &amp; TOOLS</p>
+    <h2 class="h2">기획하고, 분석하고, 직접 만듭니다</h2>
+  </div>
+  <div class="groups">
+    <div><h3>Marketing</h3><div class="chips"><span>Meta Ads</span><span>Google Ads</span><span>네이버 검색광고</span><span>Imweb</span><span>Braze</span><span>Zapier</span></div></div>
+    <div><h3>Data</h3><div class="chips"><span>GA4</span><span>GTM</span><span>BigQuery</span><span>SQL</span><span>MongoDB</span><span>Python</span><span>Pandas</span><span>Selenium</span><span>BeautifulSoup</span><span>웹 크롤링</span><span>Power BI</span></div></div>
+    <div><h3>Design &amp; Video</h3><div class="chips"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>Premiere Pro</span></div></div>
+    <div><h3>Certificates</h3><div class="chips"><span>SQL 개발자</span><span>OPIc AL</span><span>TOEIC Speaking AL</span><span>GTQ 포토샵 1급</span><span>GTQ 일러스트레이터 1급</span><span>MOS Excel</span><span>MOS PowerPoint</span></div></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);display:flex;flex-direction:column;gap:40px}
+.contact .eyebrow{color:#8db7d6}
+.contact h2{font-size:clamp(30px,3.4vw,48px);line-height:1.35;color:#fff}
+.contact .cta .btn{font-family:Inter,"Noto Sans KR",sans-serif}
+.contact .btn.ghost{border-color:#8db7d6;color:#fff}
+.contact a.btn.ghost:hover{background:#8db7d6;color:var(--ink)}
+.contact hr{border:0;border-top:1px solid #33424f;margin:0}
+.contact small{font:500 14px/1.4 Inter,"Noto Sans KR",sans-serif;color:#8a97a3}
+</style>
+<footer class="band contact" id="contact">
+  <p class="eyebrow">CONTACT</p>
+  <h2>국경을 넘는 마케팅,<br>함께 만들어 갈 팀을 찾고 있습니다.</h2>
+  <div class="cta">
+    <a class="btn" href="mailto:yeddin486@gmail.com">yeddin486@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/yejin-kang-21b685209/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="docs/Lenny-Kang-Portfolio.pdf" target="_blank" rel="noopener" data-file>이력서 PDF</a>
+  </div>
+  <hr>
+  <small>© 2026 Lenny Kang (강예진). Seoul, Korea.</small>
+</footer>
+</div>
+
+<!-- ======================= CASE STUDY COMPONENTS ======================= -->
+<style>
+.d-hero{background:var(--tint);display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:56px var(--px) 72px}
+.d-eyebrow{font:700 15px/1.3 Inter,"Noto Sans KR",sans-serif;letter-spacing:.1em;color:var(--blue);white-space:pre-wrap}
+.d-hero h1{font-size:clamp(30px,3.7vw,52px);line-height:1.3;font-weight:700}
+.d-hero .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.65;color:var(--gray);max-width:900px}
+.d-hero .cta{gap:12px}.d-hero .btn{padding-inline:26px}
+.metas{display:flex;flex-wrap:wrap;gap:20px 64px;padding-top:24px}
+.metas div{display:flex;flex-direction:column;gap:6px}
+.metas small{font:700 13px/1.2 Inter,"Noto Sans KR",sans-serif;letter-spacing:.06em;color:var(--blue)}
+.metas p{font-size:17px;font-weight:500;line-height:1.4}
+.tools{display:flex;flex-wrap:wrap;gap:6px 14px}
+.tools span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tools svg{flex:none;height:20px;width:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:48px var(--px)}
+.kpi{border:1.5px solid var(--line);border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+.kpi b{font-size:clamp(32px,3.1vw,44px);line-height:1.25;color:var(--blue);white-space:nowrap}
+.kpi span{font-size:15px;color:var(--gray);line-height:1.5}
+.sec{padding:var(--dpy) var(--px);display:flex;flex-direction:column;gap:32px}
+.sec.alt{background:var(--tint)}
+.sec .head{gap:12px}
+.sec h2{font-size:clamp(24px,2.5vw,34px);line-height:1.4;font-weight:700}
+.sec .d-lead{font-size:18px;line-height:1.7;color:var(--gray);max-width:1000px}
+.sec .note{font-size:18px;line-height:1.75;max-width:1000px}
+.caption{font-size:14px;color:var(--gray);margin-top:-12px}
+.cols{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:20px}
+.box{background:var(--tint);border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:12px}
+.alt .box{background:#fff}
+.box .lab{font-size:16px;font-weight:700;color:var(--blue)}
+.box h3{font-size:20px;line-height:1.45}
+.box p{font-size:15px;line-height:1.65;color:var(--gray)}
+.box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.box li{font-size:15px;line-height:1.6;padding-left:1.1em;text-indent:-1.1em}
+.box li::before{content:"·  ";white-space:pre}
+.box .big{display:flex;flex-direction:column;gap:4px}
+.box .big b{font-size:clamp(30px,2.9vw,40px);line-height:1.3}
+.box .big span{font-size:15px;font-weight:500;color:var(--gray);line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.step{background:#fff;border-radius:16px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.step .n{display:flex;align-items:center;gap:10px;font:900 28px/1.2 Inter,sans-serif;color:var(--blue)}
+.step h3{font-size:19px;line-height:1.4}
+.step p{font-size:15px;line-height:1.65;color:var(--gray)}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font:700 12px/1.2 "Noto Sans KR",sans-serif;background:var(--pale);color:var(--blue);white-space:nowrap}
+.pill.on{background:var(--blue);color:#fff}.pill.off{background:#e3e8ed;color:var(--gray)}
+.banner{background:var(--blue);border-radius:16px;padding:24px 32px;display:flex;align-items:center;gap:24px}
+.banner small{flex:none;font:700 15px/1.3 Inter,"Noto Sans KR",sans-serif;letter-spacing:.06em;color:#dceaf5}
+.banner p{font-size:20px;font-weight:700;line-height:1.5;color:#fff}
+.photo{border-radius:16px;width:100%;object-fit:cover}
+.tbl{border-radius:16px;background:var(--tint);padding:8px 28px}
+.alt .tbl{background:#fff}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th{font:700 13px/1.3 Inter,"Noto Sans KR",sans-serif;color:var(--blue);text-align:left;padding:14px 20px 14px 0}
+.tbl td{padding:14px 20px 14px 0;border-top:1px solid var(--line);color:var(--gray);line-height:1.45;vertical-align:middle}
+.tbl td:last-child,.tbl th:last-child{padding-right:0}
+.tbl td.k{font-weight:700;color:var(--ink)}
+.tbl td.hi,.tbl tr.hi td{font-weight:700;color:var(--blue)}
+.fig{background:#fff;border-radius:16px;padding:32px 40px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bars{position:relative;min-width:640px;background:var(--tint);border-radius:16px;height:var(--h,360px);padding:0 60px}
+.alt .bars{background:#fff}
+.bars .base{position:absolute;left:5%;right:5%;height:1px;background:#9aa6b2}
+.bars .col{position:absolute;bottom:0;top:0;width:var(--w);transform:translateX(-50%)}
+.bars .bar{position:absolute;left:0;right:0;border-radius:6px 6px 0 0}
+.bars .v,.bars .l{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
+.bars .v{font-size:18px;font-weight:700}
+.bars .l{font-size:15px;color:var(--gray)}
+.bars.ev .v{font-size:17px}.bars.ev .l{font-size:14px}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:48px var(--px);border-top:1px solid var(--line)}
+.pnav a{display:flex;flex-direction:column;gap:6px}
+.pnav a:last-child{text-align:right;align-items:flex-end}
+.pnav small{font-size:14px;font-weight:500;color:var(--gray)}
+.pnav b{font-size:20px;line-height:1.35;transition:color .2s}
+.pnav a:hover b{color:var(--blue)}
+.d-foot{background:var(--ink);padding:32px var(--px);font:500 14px/1.4 Inter,"Noto Sans KR",sans-serif;color:#8a97a3;white-space:pre-wrap}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cols[style*="--n:4"]{--n:2!important}}
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr;gap:14px;padding-block:32px}.kpi{padding:22px 24px}
+  .cols{--n:1!important}.box{padding:24px}
+  .banner{flex-direction:column;align-items:flex-start;gap:8px;padding:22px 24px}.banner p{font-size:18px}
+  .fig{padding:20px}.tbl{padding:4px 18px}
+  .pnav{padding-block:32px}.pnav b{font-size:17px}
+  br.d{display:none}
+}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.metas{gap:16px 32px}}
+@media (max-width:640px){.bars{min-width:0}.bars.ev{min-width:560px}.bars .v{font-size:14px!important}.bars .l{font-size:12px!important}}
+@media (max-width:640px){
+  .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:1px solid var(--line)}.stack tr:first-child{border-top:0}
+  .stack td{border:0;padding:3px 0}
+}
+</style>
+
+<!-- ======================= 01 · 국제학교 박람회 ======================= -->
+<article class="view" data-view="work-fair" data-title="국제학교 박람회 마케팅 총괄" hidden>
+<header class="nav"><a class="logo" href="#home">Lenny Kang</a><a class="back" href="#work">← 프로젝트 목록으로</a></header>
+<section class="d-hero">
+  <p class="d-eyebrow">SELECTED WORK 01  ·  더유학  ·  EVENT · CAMPAIGN</p>
+  <h1>국제학교 박람회:<br>홍보비 705만 원으로 참가비 매출 5,000만 원</h1>
+  <p class="lead">허수가 많던 연합 유학박람회를 조기유학 전문 국제학교 박람회로 바꾸고, <br class="d">온라인 광고부터 현장 물품까지 홍보 전 과정을 총괄한 프로젝트입니다.</p>
+  <div class="metas">
+    <div><small>일시</small><p>2025.11.22 · 코엑스</p></div>
+    <div><small>소속</small><p>더유학 마케팅팀</p></div>
+    <div><small>내 역할</small><p>마케팅 총괄</p></div>
+    <div><small>채널</small><p>네이버·구글 검색광고 · 쇼츠 · 블로그 · 카페</p></div>
+  </div>
+</section>
+<section class="kpis" aria-label="핵심 성과">
+  <div class="kpi"><b>약 5,000만 원</b><span>참가비 매출 (직전 4월 회차 대비 +26%)</span></div>
+  <div class="kpi"><b>127가족</b><span>실제 참가 가족 · 참석률 33% → 40%</span></div>
+  <div class="kpi"><b>−38%</b><span>페이지뷰 1회당 비용 · 홍보비 705만 원(−4%)</span></div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">01  PROBLEM</p><h2>신청은 많았지만,<br>등록보다 상담만 받으려는 가족이 많았습니다.</h2></div>
+  <div class="cols">
+    <div class="box"><p class="lab">기존 방식</p><h3>연합 유학박람회의 허수</h3><p>다른 학원과 연합해 열다 보니 등록보다 상담만 받으려는 가족이 많았습니다. 홍보도 여러 담당자가 나눠 맡았습니다.</p></div>
+    <div class="box"><p class="lab">이번 목표</p><h3>등록으로 이어질 가족을 모은다</h3><p>조기유학에만 집중하는 국제학교 박람회로 기획하고, 신청 수가 아니라 실제 등록 가능성이 높은 가족을 목표로 삼았습니다.</p></div>
+  </div>
+</section>
+<style>
+.tlx{min-width:860px;padding:40px 50px 28px}
+.tlx header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--blue)}
+.tlx .k1{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--blue);white-space:pre-wrap}
+.tlx h3{font-size:28px;color:#222;margin:6px 0 4px}
+.tlx header p{font-size:14px;color:#666}
+.tlx .budget{text-align:right;display:flex;flex-direction:column;gap:3px}
+.tlx .budget b{font-size:15px;color:var(--blue)}.tlx .budget span{font-size:12.5px;color:#666}
+.tlx table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px}
+.tlx th,.tlx td{border-bottom:1px solid #e3e8ee;padding:8px 6px;vertical-align:middle;text-align:left}
+.tlx th:first-child,.tlx td:first-child{width:150px;padding-left:0}
+.tlx thead b{display:block;font-size:13px;color:#222}.tlx thead span{font-size:11.5px;font-weight:400;color:#666}
+.tlx tbody th b{display:block;font-size:14px;color:#222}.tlx tbody th span{font-size:12px;font-weight:400;color:#666}
+.tlx .w6{background:#ecf2f7}.tlx thead .w6 b{color:var(--blue)}
+.tlx td{font-size:0}
+.tlx td i{display:inline-block;font-style:normal;font-size:12px;font-weight:700;line-height:1.3;color:var(--blue);background:#ecf2f7;border-radius:10px;padding:3px 8px;margin:2px 4px 2px 0;white-space:nowrap}
+.tlx td i.on{background:var(--blue);color:#fff}
+.tlx .w6 i:not(.on){background:#fff}
+.tlx footer{font-size:13px;color:#666;margin-top:14px}
+</style>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">02  APPROACH</p><h2>직전 회차와 네 가지를 다르게 했습니다.</h2></div>
+  <div class="steps">
+    <div class="step"><p class="n">01</p><h3>채널 재배치</h3><p>유입 데이터를 근거로 다음 검색광고를 빼고 네이버·구글에 집중했습니다. 줄인 예산으로 유학 정보 쇼츠를 처음 도입했습니다.</p></div>
+    <div class="step"><p class="n">02</p><h3>블로그·쇼츠 캠페인화</h3><p>직원 재량이던 블로그를 8명이 국가별 키워드로 4주간 9편 발행하는 일정과 작성 가이드로 바꿨습니다.</p></div>
+    <div class="step"><p class="n">03</p><h3>타깃 커뮤니티 공략</h3><p>조기유학 핵심 타깃이 모이는 국제학교 네이버 카페에서 두 차례 홍보했습니다.</p></div>
+    <div class="step"><p class="n">04</p><h3>참가 학교 직접 섭외</h3><p>13개국 77개 학교에 초청 메일을 보내고 참가비를 협의했으며, 결제·통역·배너 준비를 관리했습니다.</p></div>
+  </div>
+  <img class="photo" src="img/fair-photo.jpg" alt="2025년 11월 22일 국제학교 박람회 현장, 학교별 부스에서 상담 중인 가족들" style="aspect-ratio:1200/460" loading="lazy">
+  <p class="caption">2025.11.22 국제학교 박람회 현장</p>
+  <div class="fig scroll" role="region" tabindex="0" aria-label="6주 통합 홍보 타임라인 표, 가로로 스크롤할 수 있습니다">
+    <div class="tlx">
+      <header>
+        <div><p class="k1">PROJECT 01  ·  홍보 일정</p><h3>6주 통합 홍보 타임라인</h3><p>검색광고 · 블로그 · 쇼츠 · 커뮤니티 · 문자를 박람회 주간에 맞춰 단계적으로 집중</p></div>
+        <div class="budget"><b>홍보 예산 705만 원</b><span>검색광고 600 · 쇼츠 85 · 보도기사 20 (만 원)</span><span>직전 회차 735만 원 대비 −4%</span></div>
+      </header>
+      <table>
+        <thead><tr><th><span>채널</span></th><th><b>10월 3주</b><span>10/13–19</span></th><th><b>10월 4주</b><span>10/20–26</span></th><th><b>10월 5주</b><span>10/27–11/2</span></th><th><b>11월 1주</b><span>11/3–9</span></th><th><b>11월 2주</b><span>11/10–16</span></th><th class="w6"><b>11월 3주</b><span>11/17–23 · 박람회 11/22</span></th></tr></thead>
+        <tbody>
+          <tr><th><b>검색광고</b><span>네이버 · 구글 · 600만 원</span></th><td><i>광고 설정</i></td><td><i>단가 1차 조정</i></td><td></td><td><i>단가 2차 조정</i></td><td></td><td class="w6"><i class="on">단가 3차 조정</i></td></tr>
+          <tr><th><b>블로그</b><span>8명 · 국가별 키워드 9편</span></th><td></td><td><i>싱가포르</i><i>미국</i></td><td><i>중국</i><i>캐나다</i></td><td><i>말레이시아</i><i>태국</i></td><td><i>영국</i><i>베트남</i><i>일본</i></td><td class="w6"></td></tr>
+          <tr><th><b>쇼츠</b><span>5편 · 85만 원</span></th><td></td><td><i>1편</i></td><td><i>1편</i></td><td><i>2편</i></td><td><i>1편</i></td><td class="w6"></td></tr>
+          <tr><th><b>국제학교 카페</b><span>네이버 카페 홍보</span></th><td></td><td></td><td><i>1차</i></td><td></td><td><i>2차</i></td><td class="w6"></td></tr>
+          <tr><th><b>보도기사</b><span>6건 · 20만 원</span></th><td></td><td></td><td><i>2건</i></td><td><i>2건</i></td><td><i>2건</i></td><td class="w6"></td></tr>
+          <tr><th><b>고객 문자</b><span>기존 · 신규 신청자</span></th><td></td><td></td><td></td><td><i>4일 광고</i></td><td><i>11일 광고</i><i>14일 안내</i></td><td class="w6"><i class="on">18일 광고</i><i class="on">19·21일 안내</i></td></tr>
+          <tr><th><b>학교 안내 메일</b><span>참가 학교 대상</span></th><td></td><td><i>21일 발송</i></td><td></td><td></td><td></td><td class="w6"><i class="on">18·21일 발송</i></td></tr>
+          <tr><th><b>현장 물품</b><span>배너 · POP · 명찰</span></th><td></td><td><i>배너 문구 확정</i></td><td></td><td><i>배너 확정</i></td><td><i>배너 주문</i><i>POP 출력</i></td><td class="w6"></td></tr>
+        </tbody>
+      </table>
+      <footer>광고 단가는 3단계로 올려 박람회 주간에 노출을 집중했고, 블로그·쇼츠는 모든 글에 박람회 배너와 신청 링크를 넣어 박람회 페이지로 연결했습니다.</footer>
+    </div>
+  </div>
+  <p class="caption">박람회 홍보 일정 · 채널별 실행 계획</p>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">03  RESULT</p><h2>신청은 줄었지만,<br>실제로 온 가족과 매출은 늘었습니다.</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:26%">지표</th><th>직전 회차 (2025.04)</th><th>이번 회차 (2025.11)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">참가비 매출</td><td>약 4,000만 원</td><td class="hi">약 5,000만 원 (+26%)</td></tr>
+      <tr><td class="k">참가 학교</td><td>—</td><td class="hi">10개국 25개 학교</td></tr>
+      <tr><td class="k">실제 참가 가족</td><td>123가족</td><td class="hi">127가족</td></tr>
+      <tr><td class="k">참석률</td><td>33%</td><td class="hi">40%</td></tr>
+      <tr><td class="k">홍보 예산</td><td>—</td><td class="hi">705만 원 (직전 대비 −4%)</td></tr>
+      <tr><td class="k">페이지뷰당 비용</td><td>—</td><td class="hi">−38%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols" style="--n:3">
+    <div class="box"><p class="lab">쇼츠 5편</p><div class="big"><b>6,651명</b><span>광고비 약 51만 원으로 만든 박람회 페이지 방문 (방문당 약 77원)</span></div></div>
+    <div class="box"><p class="lab">쇼츠 조회수</p><div class="big"><b>28만 회</b><span>회사가 처음 시도한 유학 정보 쇼츠</span></div></div>
+    <div class="box"><p class="lab">상담팀 평가</p><h3>상담 대비 등록이 많았던 회차</h3><p>타깃을 좁힌 만큼 사전 신청은 314건으로 줄었지만, 실제 등록으로 이어진 상담이 많았습니다.</p></div>
+  </div>
+</section>
+<section class="sec alt" style="gap:24px">
+  <div class="head"><p class="d-eyebrow">LEARNING</p><h2>많이 모으기보다,<br>맞는 사람을 모으는 것이 성과를 만듭니다.</h2></div>
+  <p class="note">처음으로 홍보 전 과정을 총괄하며 ‘많이 모으기’ 대신 ‘맞는 사람 모으기’를 택했습니다. 신청은 줄었지만 참가 가족과 매출이 늘어 그 판단이 숫자로 증명됐습니다. 이후 캠페인을 기획할 때는 ‘누구를 모을 것인가’를 먼저 정하고 채널과 콘텐츠를 고릅니다.</p>
+</section>
+<nav class="pnav" aria-label="프로젝트 이동"><a href="#work"><small>← 이전 프로젝트</small><b>프로젝트 목록으로</b></a><a href="#work-google"><small>다음 프로젝트 →</small><b>구글 검색광고 채널 전환</b></a></nav>
+<p class="d-foot">© 2026 Lenny Kang (강예진)  ·  yeddin486@gmail.com</p>
+</article>
+
+<!-- ======================= 02 · 구글 검색광고 ======================= -->
+<article class="view" data-view="work-google" data-title="구글 검색광고 채널 전환" hidden>
+<header class="nav"><a class="logo" href="#home">Lenny Kang</a><a class="back" href="#work">← 프로젝트 목록으로</a></header>
+<section class="d-hero">
+  <p class="d-eyebrow">SELECTED WORK 02  ·  더유학  ·  PERFORMANCE · DATA</p>
+  <h1>검색광고 채널 전환:<br>Daum·카카오 → Google</h1>
+  <p class="lead">광고 없이도 더 많이 들어오던 구글에 주목해, 같은 예산으로 비수기에도 방문자를 26% 늘린 프로젝트입니다.</p>
+  <div class="metas">
+    <div><small>기간</small><p>2024.10 전환 → 2025.03 효과 지속</p></div>
+    <div><small>소속</small><p>더유학 마케팅팀</p></div>
+    <div><small>내 역할</small><p>유입 분석 · 전환 제안 · 운영</p></div>
+    <div><small>채널</small><p>Google Ads · GA · 홈페이지 유입 분석</p></div>
+  </div>
+</section>
+<section class="kpis" aria-label="핵심 성과">
+  <div class="kpi"><b>+26%</b><span>일 평균 방문자 · 전환 후 90일 (431 → 543명)</span></div>
+  <div class="kpi"><b>+50%</b><span>전년 같은 기간 대비 방문자</span></div>
+  <div class="kpi"><b>5개월</b><span>효과 지속 · 전년 동월 대비 +31~76%</span></div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">01  PROBLEM</p><h2>광고비는 Daum·카카오에 쓰는데,<br>방문자는 구글에서 더 많이 들어왔습니다.</h2></div>
+  <p class="d-lead">퍼포먼스 광고를 운영하며 홈페이지 유입 경로를 분석하다, 광고를 전혀 하지 않던 <br class="d">구글의 방문자가 광고 중인 Daum·카카오보다 많다는 것을 발견했습니다.</p>
+  <div class="cols">
+    <div class="box"><p class="lab">내부 반론</p><h3>“광고 없이도 잘 들어오는 채널에 굳이 돈을 쓸 필요가 있나?”</h3><p>같은 데이터를 보고, 이미 잘 되는 채널은 그대로 두자는 의견이 있었습니다.</p></div>
+    <div class="box"><p class="lab">나의 해석</p><h3>“유학 준비생들은 구글에 가장 많이 묻고 있다”</h3><p>광고 없이도 유입이 많다는 것은 수요가 그곳에 있다는 뜻이고, 그래서 예산도 그곳에 써야 더 많은 잠재 고객을 데려올 수 있다고 봤습니다.</p></div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">02  APPROACH</p><h2>같은 데이터를 반대로 읽고,<br>예산은 늘리지 않고 옮겼습니다.</h2></div>
+  <div class="steps">
+    <div class="step"><p class="n">01</p><h3>유입 경로 분석</h3><p>채널별 유입을 비교해, 광고를 쓰지 않는 구글 유입이 광고 중인 Daum·카카오보다 많다는 점을 찾았습니다.</p></div>
+    <div class="step"><p class="n">02</p><h3>반론을 데이터로 설득</h3><p>수요가 있는 곳에 예산을 써야 한다는 근거를 정리해 내부를 설득했습니다.</p></div>
+    <div class="step"><p class="n">03</p><h3>동일 예산으로 전환</h3><p>2024년 10월 중순, 예산을 늘리지 않고 Daum·카카오 검색광고 예산을 구글로 옮겼습니다.</p></div>
+    <div class="step"><p class="n">04</p><h3>계절 효과를 거른 검증</h3><p>전환 전후 90일과 전년 같은 시기를 함께 비교해, 비수기 영향을 뺀 순수한 전환 효과를 확인했습니다.</p></div>
+  </div>
+  <div class="fig scroll" role="region" tabindex="0" aria-label="주간 일 평균 방문자 꺾은선 그래프">
+    <svg viewBox="0 0 1112 300" role="img" aria-label="2024년 8월부터 2025년 3월까지 주간 일 평균 방문자. 10월 17일 구글 전환 이후 파란 선이 전년 회색 선보다 위에 머뭅니다." style="display:block;width:100%;min-width:680px;height:auto;font-family:'Noto Sans KR',sans-serif">
+      <g stroke="#E3E8EE" stroke-width="1.11"><path d="M62.2 257.8H1094.4M62.2 199.4H1094.4M62.2 141.1H1094.4M62.2 82.8H1094.4M62.2 24.4H1094.4"/></g>
+      <g fill="#666" font-size="13.33" text-anchor="end"><text x="52" y="262.2">0</text><text x="52" y="203.9">200</text><text x="52" y="145.6">400</text><text x="52" y="87.2">600</text><text x="52" y="28.9">800</text></g>
+      <path d="M1094.4 24.4H456.9V257.8H1094.4Z" fill="#ECF2F7"/>
+      <g stroke="#DCE6EF" stroke-width="1.11"><path d="M456.9 199.4H1094.4M456.9 141.1H1094.4M456.9 82.8H1094.4"/></g>
+      <path d="M456.9 24.4V257.8" stroke="#4280AB" stroke-width="1.67" stroke-dasharray="5.6 4.5"/>
+      <text x="465.8" y="42" fill="#4280AB" font-size="14.44" font-weight="700">10/17 구글 전환</text>
+      <path d="M62.2222 109.889L92.5555 108.445L122.889 137.889L153.333 156L183.667 116.333L214 149.222L244.333 135L274.778 176.445L305.111 96.4446L335.444 160.333L365.778 193.889L396.222 43.4446L426.555 137.889L456.889 115.778L487.222 146.889L517.667 159.445L548 155.667L578.333 158L608.667 164.111L639 170.889L669.444 164.111L699.778 165.333L730.111 162.667L760.444 146.333L790.889 137.556L821.222 141.667L851.555 143.445L881.889 146.667L912.333 152.222L942.667 181.667L973 138.445L1003.33 128.889L1033.78 159.778L1064.11 136.445L1094.44 151.556" fill="none" stroke="#A9B4BF" stroke-width="2.22" stroke-linejoin="round"/>
+      <path d="M62.2222 87.7778L92.5555 123.889L122.889 138.222L153.333 118.667L183.667 110.444L214 122.111L244.333 102.556L274.778 137.333L305.111 165.889L335.444 118.333L365.778 160.889L396.222 158.333L426.555 161.778L456.889 95.3333L487.222 63L517.667 116L548 125.333L578.333 112L608.667 125.889L639 114.556L669.444 76.8889L699.778 86.8889L730.111 97.1111L760.444 106.667L790.889 80.4444L821.222 95L851.555 119.556L881.889 128.889L912.333 82.2222L942.667 100.222L973 83.1111L1003.33 88L1033.78 83.1111L1064.11 84.7778L1094.44 118.333" fill="none" stroke="#4280AB" stroke-width="3.33" stroke-linejoin="round"/>
+      <g fill="#666" font-size="13.33"><text x="113.1" y="280">8월</text><text x="264.9" y="280">9월</text><text x="382.8" y="280">10월</text><text x="534.6" y="280">11월</text><text x="656" y="280">12월</text><text x="781.1" y="280">1월</text><text x="932.8" y="280">2월</text><text x="1054.3" y="280">3월</text></g>
+    </svg>
+  </div>
+  <p class="caption">주간 일 평균 방문자 · 파랑: 2024.07–2025.03 · 회색: 전년 같은 시기 · 음영: 구글 전환 이후</p>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">03  RESULT</p><h2>전년에는 방문자가 줄던 비수기에,<br>방문자가 오히려 늘었습니다.</h2></div>
+  <div class="cols" style="--n:3">
+    <div class="box"><p class="lab">전환 후 90일</p><div class="big"><b>431 → 543명</b><span>일 평균 방문자 +26% · 같은 예산</span></div></div>
+    <div class="box"><p class="lab">전년 같은 시기</p><div class="big"><b>−16%</b><span>같은 계절 전년에는 방문자가 줄던 비수기</span></div></div>
+    <div class="box"><p class="lab">지속 효과</p><div class="big"><b>5개월</b><span>전년 동월 대비 +31~76%가 이어짐</span></div></div>
+  </div>
+  <div class="banner"><small>판단</small><p>계절이 아니라 채널 전환의 효과였습니다. 전년 같은 기간과 비교하면 방문자가 50% 많았습니다.</p></div>
+</section>
+<section class="sec alt" style="gap:24px">
+  <div class="head"><p class="d-eyebrow">LEARNING</p><h2>같은 데이터도 해석에 따라 결론이 달라지고,<br>성과는 계절 효과까지 걸러내야 설득력이 생깁니다.</h2></div>
+  <p class="note">Kiss Product에서 에이전시 리포트를 전년 같은 시기와 비교하도록 바꾼 습관이 이 검증에도 그대로 쓰였습니다. 이후 SQL과 GA4·GTM·BigQuery를 공부하며, 대시보드 숫자에서 멈추지 않고 필요한 데이터를 직접 꺼내 보는 마케터가 되려 합니다.</p>
+</section>
+<nav class="pnav" aria-label="프로젝트 이동"><a href="#work-fair"><small>← 이전 프로젝트</small><b>국제학교 박람회 마케팅 총괄</b></a><a href="#work-japan"><small>다음 프로젝트 →</small><b>일본 국제학교 시장 개척</b></a></nav>
+<p class="d-foot">© 2026 Lenny Kang (강예진)  ·  yeddin486@gmail.com</p>
+</article>
+
+<!-- ======================= 03 · 일본 시장 ======================= -->
+<article class="view" data-view="work-japan" data-title="일본 국제학교 시장 개척" hidden>
+<header class="nav"><a class="logo" href="#home">Lenny Kang</a><a class="back" href="#work">← 프로젝트 목록으로</a></header>
+<section class="d-hero">
+  <p class="d-eyebrow">SELECTED WORK 03  ·  더유학  ·  GLOBAL · NEW MARKET</p>
+  <h1>일본 국제학교 시장 개척:<br>매출 0원에서 연 1.4억 원으로</h1>
+  <p class="lead">제주 국제학교에 대한 불만과 환율 상승을 기회로 일본 국제학교 시장을 열고, <br class="d">현지 학교 분석·발굴·계약을 맡은 프로젝트입니다.</p>
+  <div class="metas">
+    <div><small>소속</small><p>더유학 마케팅팀</p></div>
+    <div><small>내 역할</small><p>현지 학교 분석 · 발굴 · 계약</p></div>
+    <div><small>소통</small><p>영어 · 일본어(서면) · 통역사 동행 미팅</p></div>
+  </div>
+</section>
+<section class="kpis" aria-label="핵심 성과">
+  <div class="kpi"><b>약 1.43억 원</b><span>2025년 일본 시장 매출 (2023년 0원)</span></div>
+  <div class="kpi"><b>47명</b><span>2025년 일본 학교 등록 학생</span></div>
+  <div class="kpi"><b>약 10%</b><span>회사 전체 매출 중 일본 시장 비중</span></div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">01  PROBLEM</p><h2>대안을 찾는 학부모는 많았지만,<br>일본 학교들은 유학원에 닫혀 있었습니다.</h2></div>
+  <div class="cols">
+    <div class="box"><p class="lab">기회</p><h3>가깝고, 덜 비싸고, 국제적인 대안</h3><p>제주 국제학교는 입학 수요가 넘쳤지만 한국인 학생이 대부분이라 영어가 기대만큼 늘지 않는다는 불만이 커졌습니다. 환율 상승으로 미국·캐나다 유학비 부담도 커졌습니다.</p></div>
+    <div class="box"><p class="lab">어려움</p><h3>금액만으로는 움직이지 않는 학교들</h3><p>한국은 중국만큼 큰 수요를 보장할 수 없었고, 유학원과 일해 본 적 없는 학교들은 제안 자체에 닫혀 있었습니다. 영어 능통자가 없는 학교와는 일본어로만 소통해야 했습니다.</p></div>
+  </div>
+  <div class="banner"><small>시작</small><p>2024년 초, 대표님과 함께 일본 국제학교 시장을 시작하고 현지 학교 분석과 발굴을 맡았습니다.</p></div>
+</section>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">02  APPROACH</p><h2>금액 대신,<br>학교가 얻을 수 있는 가치를 제안했습니다.</h2></div>
+  <div class="steps">
+    <div class="step"><p class="n">01</p><h3>학교 분류</h3><p>교육과정(영국식·미국식 등)과 학생 비자 지원 여부를 하나하나 확인해, 주재원 자녀 중심 학교와 유학생을 받는 학교를 구분했습니다.</p></div>
+    <div class="step"><p class="n">02</p><h3>국적 다양성 제안</h3><p>한국 학생이 합류하면 학교의 학생 구성에도 긍정적이라는 점을 강조한 제안 프로필을 직접 만들었습니다.</p></div>
+    <div class="step"><p class="n">03</p><h3>언어 장벽 넘기</h3><p>이메일 등 서면 소통은 직접 일본어로 하고, 중요한 미팅에는 일본어 통역사를 섭외해 함께 참석했습니다.</p></div>
+    <div class="step"><p class="n">04</p><h3>파트너 계약</h3><p>국제학교 5곳과 일본 사립고 3곳, 모두 8개 학교와 파트너 계약을 맺었습니다.</p></div>
+  </div>
+</section>
+<style>
+.ps-head{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}
+.ps-head .pill{font-size:13px}
+.schools td:first-child{font-weight:700;color:var(--ink);width:33%}
+.schools td:nth-child(2){width:19%}
+.schools td:last-child,.schools th:last-child{text-align:right;width:96px}
+.schools td{font-size:15px}
+.src{font-size:13px;color:var(--gray);margin-top:-16px}
+@media (max-width:640px){.schools td,.schools td:first-child{width:auto}.schools td:last-child{text-align:left}.schools td:first-child{font-size:16px}}
+</style>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">03  RESULT</p><h2>2년 만에<br>회사의 주력 시장 중 하나가 됐습니다.</h2></div>
+  <div class="ps-head"><span>직접 계약한 파트너 학교</span><span class="pill on">8개교</span></div>
+  <div class="tbl" style="margin-top:-16px"><table class="schools stack">
+    <thead><tr><th>학교</th><th>지역</th><th>유형 · 특징</th><th>구분</th></tr></thead>
+    <tbody>
+      <tr><td>Rugby School Japan</td><td>도쿄 · 치바 (가시와노하)</td><td>영국 Rugby School의 일본 기숙학교</td><td><span class="pill">국제학교</span></td></tr>
+      <tr><td>Harrow International School Appi Japan</td><td>이와테현</td><td>영국 명문 국제학교 · 전교생 기숙</td><td><span class="pill">국제학교</span></td></tr>
+      <tr><td>Canadian Academy</td><td>고베</td><td>IB 국제학교 · 1913년 설립</td><td><span class="pill">국제학교</span></td></tr>
+      <tr><td>Linden Hall School</td><td>후쿠오카</td><td>IB · 영어·일본어 이머전 · 기숙사</td><td><span class="pill">국제학교</span></td></tr>
+      <tr><td>Hakuba International School</td><td>나가노현 하쿠바</td><td>프로젝트 수업 · AP · WASC 인증</td><td><span class="pill">국제학교</span></td></tr>
+      <tr><td>Meitoku Gijuku</td><td>고치현</td><td>중고등학교 · 전교생 기숙사</td><td><span class="pill off">일본 사립고</span></td></tr>
+      <tr><td>Sendai Ikuei Gakuen High School</td><td>센다이</td><td>명문 사립 고등학교</td><td><span class="pill off">일본 사립고</span></td></tr>
+      <tr><td>Yanagigaura High School</td><td>오이타현</td><td>국제학부 · 어학 과정 운영</td><td><span class="pill off">일본 사립고</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">출처: 더유학 일본 유학 페이지 (theuhak.com/japan) · 2026.12 기준</p>
+  <div class="scroll"><div class="bars" style="--h:360px" role="img" aria-label="일본 시장 연 매출: 2023년 0원, 2024년 약 1,100만 원, 2025년 약 1억 4,300만 원">
+    <span class="base" style="top:300px"></span>
+    <div class="col" style="--w:15%;left:23.33%"><span class="bar" style="top:296px;height:4px;background:var(--pale)"></span><span class="v" style="top:264px">0원</span><span class="l" style="top:314px;font-weight:700">2023</span></div>
+    <div class="col" style="--w:15%;left:50%"><span class="bar" style="top:283px;height:17px;background:var(--mid)"></span><span class="v" style="top:251px">약 1,100만 원</span><span class="l" style="top:314px;font-weight:700">2024</span></div>
+    <div class="col" style="--w:15%;left:76.67%"><span class="bar" style="top:80px;height:220px;background:var(--blue)"></span><span class="v" style="top:48px;color:var(--blue)">약 1억 4,300만 원</span><span class="l" style="top:314px;font-weight:700">2025</span></div>
+  </div></div>
+  <p class="caption">일본 시장 연 매출 · 2024년은 접수한 학생 14명이 대부분 2025년에 입학</p>
+  <div class="banner"><small>함께 넓힌 시장</small><p>같은 기간 말레이시아·베트남·태국 등 동남아 시장도 팀장님과 함께 넓혀, <br class="d">국제학교 부문 매출은 2년 만에 약 4배가 됐습니다.</p></div>
+</section>
+<section class="sec alt" style="gap:24px">
+  <div class="head"><p class="d-eyebrow">LEARNING</p><h2>미국에서 공부하고 뉴욕에서 일한 경험이,<br>해외 파트너와 신뢰를 쌓는 힘이 됐습니다.</h2></div>
+  <p class="note">금액만으로는 움직이지 않는 상대에게는 그들이 얻을 수 있는 다른 가치를 찾아 제안해야 했습니다. <br class="d">언어가 완벽하지 않을 때는 직접 할 수 있는 부분과 전문가의 도움을 받을 부분을 나눠, 소통의 질을 지켰습니다.</p>
+</section>
+<nav class="pnav" aria-label="프로젝트 이동"><a href="#work-google"><small>← 이전 프로젝트</small><b>구글 검색광고 채널 전환</b></a><a href="#work-kiss"><small>다음 프로젝트 →</small><b>Red by Kiss 북미 콘텐츠 운영</b></a></nav>
+<p class="d-foot">© 2026 Lenny Kang (강예진)  ·  yeddin486@gmail.com</p>
+</article>
+
+<!-- ======================= 04 · Red by Kiss ======================= -->
+<article class="view" data-view="work-kiss" data-title="Red by Kiss 북미 콘텐츠 운영" hidden>
+<header class="nav"><a class="logo" href="#home">Lenny Kang</a><a class="back" href="#work">← 프로젝트 목록으로</a></header>
+<section class="d-hero">
+  <p class="d-eyebrow">SELECTED WORK 04  ·  KISS PRODUCT INC. (NEW YORK)  ·  BRAND · CONTENT</p>
+  <h1>Red by Kiss:<br>신제품이 매달 나오는 브랜드의 콘텐츠 운영 체계</h1>
+  <p class="lead">북미 뷰티 브랜드 Red by Kiss의 인스타그램(팔로워 약 12만 명)을 운영하며, <br class="d">월간 캘린더와 에이전시 협업 기준을 직접 설계한 프로젝트입니다.</p>
+  <div class="metas">
+    <div><small>기간</small><p>2022.01 – 2023.01</p></div>
+    <div><small>소속</small><p>Kiss Product Inc. · B2C Marketing</p></div>
+    <div><small>내 역할</small><p>콘텐츠 기획 · 에이전시 관리 · 앰배서더 운영</p></div>
+    <div><small>파트너</small><p>Bella PR · Insense</p></div>
+  </div>
+</section>
+<section class="kpis" aria-label="핵심 성과">
+  <div class="kpi"><b>587개</b><span>1년간 운영한 피드 · 월 50여 개 (InsTrack 기준)</span></div>
+  <div class="kpi"><b>135명</b><span>5개 브랜드 앰배서더 운영</span></div>
+  <div class="kpi"><b>+4.8%</b><span>팔로워 12.7만 → 13만 명</span></div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">01  PROBLEM</p><h2>매달 나오는 신제품을 알리면서,<br>브랜드 톤도 지켜야 했습니다.</h2></div>
+  <p class="d-lead">여성 헤어와 남성 그루밍을 함께 다루고 거의 매달 신제품이 나오는 브랜드였습니다. 제작은 외부 에이전시가 맡고, 저는 방향 설정과 검수를 맡았습니다.</p>
+  <div class="cols">
+    <div class="box"><p class="lab">에이전시 협업</p><h3>기준이 없어 생긴 네 가지 문제</h3><ul><li>무드보드가 결과물에 반영되지 않음</li><li>보정하지 않은 원본 사진이 그대로 넘어와 수정이 많음</li><li>콘텐츠 캘린더 마감이 자주 늦어짐</li><li>지난주와만 비교한 리포트가 계절·홀리데이 효과까지 성과로 보이게 함</li></ul></div>
+    <div class="box"><p class="lab">플랫폼 변화</p><h3>2022년 인스타그램의 릴스 중심 전환</h3><ul><li>제품 이미지 중심 피드의 반응이 크게 떨어짐</li><li>인게이지먼트율 0.37% → 0.08% (−78%)</li><li>게시물당 평균 좋아요 상반기 약 1,000개 → 하반기 200개 아래</li></ul></div>
+  </div>
+</section>
+<style>
+.feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feed img{width:100%;aspect-ratio:288/420;object-fit:cover;border-radius:16px}
+@media (max-width:760px){.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">02  APPROACH</p><h2>‘잘 해 달라’ 대신,<br>무엇으로 판단할지 기준을 만들었습니다.</h2></div>
+  <div class="steps">
+    <div class="step"><p class="n">01</p><h3>월간 콘텐츠 캘린더</h3><p>하루 2개 게시물을 기준으로 신제품(Key NPD)을 중심에 두고, 남성·여성 제품 출시일에 맞춰 타깃을 나눠 피드를 구성했습니다.</p></div>
+    <div class="step"><p class="n">02</p><h3>콘텐츠 기둥</h3><p>제품 교육, UGC·트렌드 릴스, 헤어 컬러, 기념일·사회공헌, 행사, 경품 이벤트로 기둥을 나눠 반복 운영했습니다.</p></div>
+    <div class="step"><p class="n">03</p><h3>에이전시 작업 기준</h3><p>제품별 Key Selling Point 무드보드, 1차 보정본 납품, 일정 재설계, 전년 동기·홀리데이를 표시한 리포트로 바꿨습니다.</p></div>
+    <div class="step"><p class="n">04</p><h3>앰배서더 · 크리에이터</h3><p>5개 브랜드 앰배서더 135명을 운영해 B2B 광고 영상을 만들고, 릴스 대응을 위해 Insense와 계약해 첫 영상을 검수했습니다.</p></div>
+  </div>
+  <div class="feed">
+    <img src="img/kiss-feed-1.jpg" alt="Red by Kiss 인스타그램 피드 캡처 1" loading="lazy">
+    <img src="img/kiss-feed-2.jpg" alt="Red by Kiss 인스타그램 피드 캡처 2" loading="lazy">
+    <img src="img/kiss-feed-3.jpg" alt="Red by Kiss 인스타그램 피드 캡처 3" loading="lazy">
+    <img src="img/kiss-feed-4.jpg" alt="Red by Kiss 인스타그램 피드 캡처 4" loading="lazy">
+  </div>
+  <p class="caption">Red by Kiss 인스타그램 피드</p>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">03  RESULT</p><h2>수정은 줄고,<br>무드보드를 넘어서는 콘텐츠가 나오기 시작했습니다.</h2></div>
+  <div class="cols" style="--n:3">
+    <div class="box"><p class="lab">협업 품질</p><h3>수정 요청 감소</h3><p>제품을 이해한 포스트는 물론, 무드보드를 넘어서는 창의적인 콘텐츠까지 나오기 시작했습니다.</p></div>
+    <div class="box"><p class="lab">일정</p><h3>여유 있는 캘린더 마감</h3><p>달이 시작되기 직전에야 완성되던 캘린더를 여유 있게 마감했고, 출시가 어긋나면 다른 제품부터 채우는 유연한 운영이 가능해졌습니다.</p></div>
+    <div class="box"><p class="lab">리포트</p><h3>시기 효과를 걸러낸 판단</h3><p>작년 같은 시기와 비교하고 홀리데이를 표시해, 숫자의 변화가 콘텐츠 때문인지 시기 때문인지 구분할 수 있게 했습니다.</p></div>
+  </div>
+</section>
+<section class="sec alt" style="gap:24px">
+  <div class="head"><p class="d-eyebrow">LEARNING</p><h2>외부 파트너와는 ‘잘 해 달라’보다,<br>무엇으로 판단할지 함께 정하는 것이 중요합니다.</h2></div>
+  <p class="note">기준을 함께 정하자 협업의 질이 달라졌습니다. 리포트를 전년 같은 시기와 비교하는 습관은 이후 더유학에서 구글 검색광고 효과를 검증할 때도 그대로 쓰였습니다. 퇴사 시점과 겹쳐 크리에이터 콘텐츠의 성과는 끝까지 확인하지 못했지만, 그 경험은 더유학의 쇼츠 도입으로 이어졌습니다.</p>
+</section>
+<nav class="pnav" aria-label="프로젝트 이동"><a href="#work-japan"><small>← 이전 프로젝트</small><b>일본 국제학교 시장 개척</b></a><a href="#project-kakao"><small>다음 프로젝트 →</small><b>카카오톡 선물하기 개선 전략</b></a></nav>
+<p class="d-foot">© 2026 Lenny Kang (강예진)  ·  yeddin486@gmail.com</p>
+</article>
+
+<!-- ======================= P01 · 카카오톡 선물하기 ======================= -->
+<article class="view" data-view="project-kakao" data-title="카카오톡 선물하기 개선 전략" hidden>
+<header class="nav"><a class="logo" href="#home">Lenny Kang</a><a class="back" href="#projects">← 프로젝트 목록으로</a></header>
+<section class="d-hero">
+  <p class="d-eyebrow">PERSONAL PROJECT 01  ·  TEAM PM  ·  DATA · PERFORMANCE</p>
+  <h1>카카오톡 선물하기:<br>받고 싶은 선물이 결제되기까지</h1>
+  <p class="lead">설문·랭킹 데이터로 “위시리스트는 민망해서 못 쓰고, 랭킹은 믿지 않는다”는 문제를 찾고, <br class="d">핑퐁 위시리스트를 기획해 Meta 광고 A/B 테스트로 검증한 프로젝트입니다.</p>
+  <div class="cta">
+    <a class="btn" href="https://kakaogiftrenewal.netlify.app/" target="_blank" rel="noopener">프로토타입 보기 ↗</a>
+    <a class="btn ghost" href="docs/Kakao-Gift-Project.pdf" target="_blank" rel="noopener" data-file>상세 보기 PDF ↓</a>
+    <a class="btn ghost" href="https://github.com/lenny980126/kakakogift_renewal" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <div class="metas">
+    <div><small>기간</small><p>2026.09.16 – 10.12</p></div>
+    <div><small>팀</small><p>3인 · PM</p></div>
+    <div><small>내 역할</small><p>마케팅 전략 · 성과 측정</p></div>
+    <div><small>툴</small><p class="tools">
+      <span><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><path d="M3.24 13.12c0 1.14.25 2.02.58 2.55.43.7 1.07.99 1.73.99.85 0 1.62-.21 3.11-2.27 1.19-1.65 2.6-3.96 3.55-5.41l1.6-2.46c1.11-1.7 2.4-3.6 3.88-4.89C18.89.58 20.19 0 21.5 0c2.2 0 4.29 1.27 5.89 3.66C29.15 6.27 30 9.56 30 12.95c0 2.02-.4 3.5-1.08 4.67-.65 1.13-1.93 2.27-4.08 2.27v-3.23c1.84 0 2.3-1.69 2.3-3.62 0-2.75-.64-5.8-2.06-7.99-1-1.55-2.31-2.49-3.74-2.49-1.55 0-2.8 1.17-4.2 3.25-.74 1.1-1.51 2.45-2.37 3.97l-.95 1.67c-1.9 3.36-2.38 4.13-3.33 5.39-1.66 2.21-3.08 3.05-4.95 3.05-2.22 0-3.62-.96-4.49-2.4C.35 16.31 0 14.76 0 13l3.24.12Z" fill="#0081FB"/><path d="M2.55 3.88C4.04 1.6 6.18 0 8.64 0c1.43 0 2.84.42 4.32 1.63 1.62 1.31 3.34 3.48 5.49 7.06l.77 1.28c1.86 3.09 2.92 4.69 3.54 5.44.8.96 1.36 1.25 2.08 1.25 1.84 0 2.3-1.69 2.3-3.62l2.86-.09c0 2.02-.4 3.5-1.08 4.67-.65 1.13-1.93 2.27-4.08 2.27-1.34 0-2.52-.29-3.83-1.52-1-.95-2.18-2.63-3.09-4.13l-2.69-4.49c-1.35-2.25-2.59-3.93-3.3-4.69-.77-.82-1.77-1.8-3.35-1.8-1.28 0-2.37.89-3.28 2.27L2.55 3.88Z" fill="url(#mg0)"/><path d="M8.59 3.25c-1.28 0-2.37.9-3.28 2.27-1.28 1.94-2.07 4.82-2.07 7.6 0 1.14.25 2.02.58 2.55l-2.76 1.82C.35 16.31 0 14.76 0 13c0-3.2.88-6.54 2.55-9.12C4.04 1.6 6.18 0 8.64 0l-.05 3.25Z" fill="url(#mg1)"/><defs><linearGradient id="mg0" x1="6.36" y1="11.12" x2="27" y2="12.17" gradientUnits="userSpaceOnUse"><stop stop-color="#0064E1"/><stop offset=".4" stop-color="#0064E1"/><stop offset=".83" stop-color="#0073EE"/><stop offset="1" stop-color="#0082FB"/></linearGradient><linearGradient id="mg1" x1="4.69" y1="14.47" x2="4.69" y2="6.87" gradientUnits="userSpaceOnUse"><stop stop-color="#0082FB"/><stop offset="1" stop-color="#0064E0"/></linearGradient></defs></svg>Meta Ads</span>
+      <span><svg viewBox="0 0 18 20" width="18" height="20" aria-hidden="true"><path d="M18 17.46a2.49 2.49 0 0 1-2.77 2.48 2.56 2.56 0 0 1-2.17-2.58V2.59A2.56 2.56 0 0 1 15.24.02 2.49 2.49 0 0 1 18 2.49v14.97Z" fill="#F9AB00"/><path d="M2.47 15.01a2.47 2.47 0 1 1 0 4.95 2.47 2.47 0 0 1 0-4.95Zm6.49-7.49a2.56 2.56 0 0 0-2.4 2.6v6.64c0 1.8.79 2.9 1.95 3.13a2.49 2.49 0 0 0 2.96-2.43v-7.45a2.49 2.49 0 0 0-2.51-2.49Z" fill="#E37400"/></svg>GA4</span>
+      <span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m11.74 19.18-3.47-3.38 7.45-7.62 3.6 3.52-7.58 7.48Z" fill="#8AB4F8"/><path d="M11.75 4.21 8.3.68.73 8.17a2.48 2.48 0 0 0 0 3.54l7.45 7.5 3.52-3.3-5.68-5.97 5.73-5.73Z" fill="#4285F4"/><path d="m19.27 8.23-7.5-7.5a2.5 2.5 0 0 0-3.54 3.54l7.5 7.5a2.5 2.5 0 0 0 3.54-3.54Z" fill="#8AB4F8"/><circle cx="9.94" cy="17.56" r="2.44" fill="#246FDB"/></svg>GTM</span>
+      <span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7.11 20.16a3.36 3.36 0 0 0 3.36-3.36v-3.36H7.11a3.36 3.36 0 0 0 0 6.72Z" fill="#0ACF83"/><path d="M3.75 10.08a3.36 3.36 0 0 1 3.36-3.36h3.36v6.72H7.11a3.36 3.36 0 0 1-3.36-3.36Z" fill="#A259FF"/><path d="M3.75 3.36A3.36 3.36 0 0 1 7.11 0h3.36v6.72H7.11a3.36 3.36 0 0 1-3.36-3.36Z" fill="#F24E1E"/><path d="M10.47 0h3.36a3.36 3.36 0 0 1 0 6.72h-3.36V0Z" fill="#FF7262"/><path d="M17.19 10.08a3.36 3.36 0 1 1-6.72 0 3.36 3.36 0 0 1 6.72 0Z" fill="#1ABCFE"/></svg>Figma</span>
+      <span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m3.93 13.3 3.93-2.21.07-.19-.07-.11h-.19l-.66-.04-2.25-.06-1.95-.08-1.89-.1-.47-.1L0 9.82l.05-.29.4-.27.57.05 1.27.09 1.9.13 1.37.08 2.04.21h.33l.04-.13-.11-.08-.09-.08-1.96-1.33-2.13-1.41-1.11-.81-.6-.41-.3-.38-.14-.84.55-.6.73.05.19.05.74.57 1.59 1.23 2.07 1.53.31.25.12-.09.01-.06-.13-.23-1.13-2.04-1.2-2.07-.54-.86-.14-.52a2.5 2.5 0 0 1-.09-.61L5.24.11 5.58 0l.83.11.35.3.52 1.18.83 1.86 1.3 2.52.38.75.2.69.08.21h.13v-.12l.11-1.42.2-1.75.19-2.25.07-.63.31-.76.62-.41.49.23.4.57-.06.37-.24 1.54-.46 2.42-.3 1.62h.18l.2-.2.82-1.09 1.38-1.72.6-.68.71-.75.46-.36h.86l.63.94-.28.97-.89 1.12-.73.95-1.05 1.42-.66 1.13.06.09.16-.02 2.38-.5 1.28-.24 1.54-.26.69.32.08.33-.27.67-1.64.4-1.92.39-2.86.68-.04.02.04.05 1.29.12.55.03h1.35l2.51.19.66.43.39.53-.06.41-1.01.51-1.37-.32-3.19-.76-1.09-.27h-.15v.09l.91.89 1.67 1.51 2.09 1.94.11.48-.27.38-.28-.04-1.84-1.38-.71-.62-1.6-1.35h-.11v.14l.37.54 1.95 2.93.1.9-.14.3-.51.17-.56-.1-1.14-1.6-1.18-1.81-.95-1.62-.12.07-.56 6.05-.26.3-.61.24-.51-.39-.27-.62.27-1.23.32-1.6.26-1.28.24-1.58.14-.53-.01-.03-.12.01-1.19 1.64-1.82 2.45-1.44 1.54-.34.14-.6-.31.06-.55.33-.49 1.99-2.53 1.2-1.57.77-.91v-.13h-.05l-5.28 3.43-.94.12-.41-.38.05-.62.19-.2 1.59-1.09Z" fill="#D97757"/></svg>Claude AI</span>
+      <span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M17.02 5.61 10.35 1.76a.7.7 0 0 0-.69 0L2.98 5.61a.58.58 0 0 0-.29.51v7.77c0 .21.11.4.29.51l6.68 3.85c.21.12.47.12.69 0l6.68-3.85a.58.58 0 0 0 .29-.51V6.12a.6.6 0 0 0-.29-.51h-.01Zm-.42.82-6.44 11.15c-.04.08-.16.04-.16-.04v-7.31a.42.42 0 0 0-.21-.36L3.47 6.23c-.08-.04-.04-.16.04-.16h12.88c.18 0 .3.2.21.36Z" fill="#000"/></svg>Cursor AI</span>
+    </p></div>
+  </div>
+</section>
+<section class="kpis" aria-label="핵심 성과">
+  <div class="kpi"><b>2.13%</b><span>전체 광고 CTR (노출 2,254 · 클릭 50)</span></div>
+  <div class="kpi"><b>2.7배</b><span>영상 소재 랜딩 조회율 (2.75% vs 1.03%)</span></div>
+  <div class="kpi"><b>₩248</b><span>최고 효율 소재 CPC (영상 · 혜택강조)</span></div>
+</section>
+<style>
+.prob{padding:32px 36px;gap:14px}
+.prob .row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.prob .row b{font-size:clamp(40px,3.6vw,52px);line-height:1.2}
+.prob .row span{font-size:17px;font-weight:500;color:var(--gray)}
+.prob li{font-size:16px}
+.nsm p{font-size:22px}
+.pingpong{background:#fff;border-radius:16px;padding:36px 40px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:20px 28px}
+.pp{background:var(--tint);border-radius:16px;padding:24px 32px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.pp small{font-size:16px;font-weight:700;color:var(--gray)}
+.pp b{font-size:30px;line-height:1.2;color:var(--blue)}
+.pp span{font-size:15px}
+.arrows{display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:500;color:var(--gray);text-align:center;white-space:pre}
+.gallery{display:grid;grid-template-columns:400px minmax(0,1fr);gap:56px;align-items:center}
+.gallery .txt{display:flex;flex-direction:column;gap:16px}
+.gallery .k1{font:700 13px/1.3 Inter,sans-serif;letter-spacing:.1em;color:var(--blue)}
+.gallery h3{font-size:28px;line-height:1.4}
+.gallery .txt>p{font-size:16px;line-height:1.7;color:var(--gray)}
+.gallery ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gallery li{display:flex;gap:12px;font-size:15px;font-weight:500;line-height:1.6}
+.gallery li i{font:700 14px/1.7 Inter,sans-serif;font-style:normal;color:var(--blue);flex:none}
+.gallery img{width:100%;aspect-ratio:744/620;border-radius:28px}
+.insight{border:1.5px solid var(--line);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:8px}
+.insight b{font-size:16px;color:var(--blue)}.insight p{font-size:15px;line-height:1.65}
+@media (max-width:1000px){.gallery{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){.pingpong{flex-direction:column;padding:24px}.arrows{white-space:normal}.pp{width:100%}}
+</style>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">01  PROBLEM</p><h2>사용자는 랭킹으로 둘러보고, 위시리스트로 결정합니다.<br>그런데 둘 다 제 역할을 못 하고 있었습니다.</h2></div>
+  <p class="d-lead" style="line-height:1.65">카카오톡 선물하기 사용자 64명 설문과 랭킹 데이터 15회 수집(2026.09.19–09.29)으로 두 가지 문제를 찾았습니다.</p>
+  <div class="cols" style="gap:24px">
+    <div class="box prob"><p class="lab">문제 1 · 위시리스트</p><div class="row"><b>52%</b><span>위시리스트를 실제로 쓰는 사람</span></div><ul><li>결제 직전 가장 큰 영향: 위시리스트 69% vs 랭킹 30%</li><li>불편한 이유 1위 “민망함” 44%</li></ul></div>
+    <div class="box prob"><p class="lab">문제 2 · 랭킹</p><div class="row"><b>61%</b><span>“랭킹·추천이 광고 같다”</span></div><ul><li>랭킹을 참고하는 사람 69% vs 결정적 이유 33%</li><li>추천 적합도 2.80점 (전체 문항 중 최저)</li></ul></div>
+  </div>
+  <div class="banner nsm"><small>North Star Metric</small><p>상대가 ‘받고 싶어 한 선물’로 결제를 마친 건수</p></div>
+</section>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">02  APPROACH</p><h2>문제를 하나의 지표로 묶고,<br>주는 사람과 받는 사람을 함께 움직이는 장치를 만들었습니다.</h2></div>
+  <div class="steps">
+    <div class="step"><p class="n">01 <span class="pill on">내 담당</span></p><h3>고객 여정 분석</h3><p>Journey Map으로 진입–탐색–결제–전송 단계를 나눠, 이탈이 ‘탐색’ 단계에서 생긴다는 것을 찾았습니다.</p></div>
+    <div class="step"><p class="n">02 <span class="pill on">내 담당</span></p><h3>4P 믹스 · 실행 계획</h3><p>카카오톡 안에서 선물할 이유가 생긴 순간에 바로 연결하는 방향으로 Price·Place·Promotion을 설계했습니다.</p></div>
+    <div class="step"><p class="n">03 <span class="pill">팀 공동</span></p><h3>핑퐁 위시리스트 기획</h3><p>위시 상품을 선물하면 주는 사람은 5% 즉시 할인, 받는 사람은 1% 포인트. 주고받을수록 위시가 채워지는 구조입니다.</p></div>
+    <div class="step"><p class="n">04 <span class="pill on">내 담당</span></p><h3>Meta 광고 · GA4 측정</h3><p>형식 × 메시지 4개 소재로 A/B 테스트를 집행하고, GTM 이벤트 태깅과 GA4 보고서로 랜딩 행동을 측정했습니다.</p></div>
+  </div>
+  <div class="pingpong" aria-label="핑퐁 위시리스트 구조">
+    <div class="pp"><small>받는 사람</small><b>포인트 1%</b><span>위시를 등록하고 다시 방문</span></div>
+    <div class="arrows"><span>위시를 보여준다  →</span><span>←  위시 상품을 선물</span></div>
+    <div class="pp"><small>주는 사람</small><b>5% 즉시 할인</b><span>랭킹 대신 위시 상품을 결제</span></div>
+  </div>
+  <div class="gallery">
+    <div class="txt">
+      <p class="k1">UI / UX PROTOTYPE</p>
+      <h3>핑퐁 위시리스트<br>프로토타입 화면</h3>
+      <p>위시리스트를 ‘민망한 부탁’이 아니라, 주고받을수록 혜택이 커지는 이벤트로 바꿨습니다.</p>
+      <ol><li><i>01</i><span>위시 상품을 선물하면 주는 사람 5% 할인, 받는 사람 1% 포인트</span></li><li><i>02</i><span>선물하기 홈에서 친구의 위시를 먼저 보여 줌</span></li></ol>
+    </div>
+    <img src="img/panel-prototype.webp" alt="핑퐁위시 이벤트 화면과 선물하기 홈 화면 프로토타입 두 장" loading="lazy">
+  </div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">03  RESULT</p><h2>영상 소재가 클릭과 랜딩 조회를 모두 앞섰습니다.</h2></div>
+  <p style="color:var(--gray);margin-top:-8px">같은 타깃(서울 20–35세, 선물·기념일 관심사)에 소재당 ₩4,500씩, 2026.10.08–10.11 집행</p>
+  <div class="gallery">
+    <div class="txt">
+      <p class="k1">META ADS PREVIEW</p>
+      <h3>인스타그램<br>스토리 광고 소재</h3>
+      <p>같은 타깃에 형식(영상·이미지)과 <br class="d">메시지(감성·혜택)를 나눠 4개 소재를 집행했습니다.</p>
+      <ol><li><i>01</i><span>감성형 -  “받고 싶은 선물, 말 안 해도 친구가 알게”</span></li><li><i>02</i><span>혜택형 - “선물 고민은 줄이고, 할인 혜택은 더하고”</span></li></ol>
+    </div>
+    <img src="img/panel-ads.webp" alt="인스타그램 스토리 광고 소재 두 장: 받고 싶은 선물, 위시에 담아두면 우리 둘 다 이득" loading="lazy">
+  </div>
+  <div class="scroll"><div class="bars" style="--h:340px;background:var(--tint)" role="img" aria-label="소재별 CTR: 이미지·감성 1.88%, 이미지·혜택 1.21%, 영상·감성 2.89%, 영상·혜택 3.76%">
+    <span class="base" style="top:280px;background:#b8c6d3"></span>
+    <div class="col" style="--w:13.33%;left:11.67%"><span class="bar" style="top:181px;height:99px;background:var(--pale)"></span><span class="v" style="top:149px">CTR 1.88%</span><span class="l" style="top:294px">이미지 · 감성</span></div>
+    <div class="col" style="--w:13.33%;left:37.22%"><span class="bar" style="top:216px;height:64px;background:var(--pale)"></span><span class="v" style="top:184px">CTR 1.21%</span><span class="l" style="top:294px">이미지 · 혜택</span></div>
+    <div class="col" style="--w:13.33%;left:62.78%"><span class="bar" style="top:128px;height:152px;background:var(--mid)"></span><span class="v" style="top:96px">CTR 2.89%</span><span class="l" style="top:294px">영상 · 감성</span></div>
+    <div class="col" style="--w:13.33%;left:88.33%"><span class="bar" style="top:83px;height:197px;background:var(--blue)"></span><span class="v" style="top:51px;color:var(--blue)">CTR 3.76%</span><span class="l" style="top:294px">영상 · 혜택</span></div>
+  </div></div>
+  <div class="cols" style="--n:3">
+    <div class="insight"><b>형식</b><p>영상이 이미지보다 결과당 비용도 낮았습니다 (351원 vs 516원).</p></div>
+    <div class="insight"><b>메시지</b><p>혜택·감성 문구의 CTR 차이는 광고 단계에서 크지 않았고, 랜딩 이후 행동에서 갈렸습니다.</p></div>
+    <div class="insight"><b>한계</b><p>랜딩 조회 13회로 표본이 작아, 방향을 확인하는 검증으로 해석했습니다.</p></div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">04  LEARNING</p><h2>클릭을 만드는 것과, 클릭 이후를 잇는 것은 다른 과제입니다.</h2></div>
+  <p class="note">영상 소재가 클릭을 만들었지만 랜딩 조회는 13회에 그쳤습니다. 그래서 다음 캠페인에서는 광고 소재와 랜딩 페이지를 함께 설계하고, GTM·GA4 측정을 처음부터 계획에 넣으려 합니다. AI는 설문 초안·크롤링·소재 제작 같은 반복 작업에 쓰고, 무엇을 묻고 검증할지는 팀이 정했습니다.</p>
+</section>
+<nav class="pnav" aria-label="프로젝트 이동"><a href="#work-kiss"><small>← 이전 프로젝트</small><b>Red by Kiss 북미 콘텐츠 운영</b></a><a href="#project-everland"><small>다음 프로젝트 →</small><b>에버랜드 데이터 분석</b></a></nav>
+<p class="d-foot">© 2026 Lenny Kang (강예진)  ·  yeddin486@gmail.com</p>
+</article>
+
+<!-- ======================= P02 · 에버랜드 ======================= -->
+<article class="view" data-view="project-everland" data-title="에버랜드 데이터 분석" hidden>
+<header class="nav"><a class="logo" href="#home">Lenny Kang</a><a class="back" href="#projects">← 프로젝트 목록으로</a></header>
+<section class="d-hero">
+  <p class="d-eyebrow">PERSONAL PROJECT 02  ·  TEAM PM  ·  DATA ANALYSIS</p>
+  <h1>에버랜드:<br>데이터로 찾은 20대 이탈의 진짜 이유</h1>
+  <p class="lead">공공·검색·리뷰 데이터로 7개 가설을 검증해, <br class="d">매출 감소의 원인이 ‘20대 여가 패턴의 변화’임을 찾고 체험형 해결안을 제안한 프로젝트입니다.</p>
+  <div class="cta"><a class="btn" href="docs/Everland-Data-Analysis.pdf" target="_blank" rel="noopener" data-file>상세 보기 PDF ↓</a></div>
+  <div class="metas">
+    <div><small>기간</small><p>2026.10.13 – 11.06</p></div>
+    <div><small>팀</small><p>5인 · PM</p></div>
+    <div><small>내 역할</small><p>PM · 프로젝트 총괄</p></div>
+    <div><small>데이터</small><p>관광지식정보시스템 · 데이터랩 · 생활인구 · 리뷰</p></div>
+  </div>
+</section>
+<section class="kpis" aria-label="핵심 성과">
+  <div class="kpi"><b>7 → 1</b><span>가설 7개 중 핵심 원인 1개 채택</span></div>
+  <div class="kpi"><b>−23.4%</b><span>에버랜드 20대 입장객 (2024 → 2025)</span></div>
+  <div class="kpi"><b>+14.5%</b><span>성수 연무장길 20대 주말 체류 (같은 기간)</span></div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">01  PROBLEM</p><h2>매출이 줄었고,<br>그 중심에는 20대의 이탈이 있었습니다.</h2></div>
+  <p class="d-lead">“요즘 에버랜드 가는 사람이 있나?”라는 질문에서 시작해 매출·입장객·검색량·연령 데이터를 모았습니다.</p>
+  <div class="cols" style="--n:4">
+    <div class="box"><p class="lab">매출</p><div class="big"><b>−7.8%</b><span>2024 → 2025 (7,830억 → 7,220억 원)</span></div></div>
+    <div class="box"><p class="lab">입장객</p><div class="big"><b>−15.6%</b><span>전년 대비 · 롯데월드 −3.8%</span></div></div>
+    <div class="box"><p class="lab">검색 관심도</p><div class="big"><b>−53.6%</b><span>2022 정점 대비 · 경쟁 3사 평균 −37.8%</span></div></div>
+    <div class="box"><p class="lab">20대 비중</p><div class="big"><b>24.1%</b><span>2021년 30.2%에서 2025년</span></div></div>
+  </div>
+  <div class="banner"><small>TARGET · GOAL</small><p>서울·수도권 20대(방문 비중 72.8%)의 이탈을 줄여 매출을 회복한다</p></div>
+</section>
+<style>
+.hyp td{font-size:16px}
+.hyp td:first-child{width:200px;font-weight:700;color:var(--ink);white-space:nowrap}
+.hyp td:last-child,.hyp th:last-child{width:80px;text-align:right}
+.hyp td:first-child em{font-style:normal;display:inline-block;width:1.4em}
+.hyp tr.hi td:first-child{color:var(--blue)}
+@media (max-width:640px){.hyp td:first-child,.hyp td:last-child{width:auto;text-align:left}}
+.sol-img{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sol-img img{width:100%;aspect-ratio:387/300;object-fit:cover;border-radius:16px}
+@media (max-width:760px){.sol-img{grid-template-columns:1fr}.sol-img img{aspect-ratio:16/10}}
+</style>
+<section class="sec alt">
+  <div class="head"><p class="d-eyebrow">02  APPROACH</p><h2>리뷰에서 가설을 세우고,<br>데이터로 하나씩 지워 나갔습니다.</h2></div>
+  <div class="steps">
+    <div class="step"><p class="n">01</p><h3>문제 정의 · 타깃 설정</h3><p>매출 감소의 원인을 입장객 감소, 특히 20대 이탈로 좁혔습니다.</p></div>
+    <div class="step"><p class="n">02</p><h3>리뷰 형태소 분석</h3><p>네이버·구글·카카오맵 방문 리뷰에서 명사를 뽑아 방문 요인을 찾고, 가설 7개를 세웠습니다.</p></div>
+    <div class="step"><p class="n">03</p><h3>데이터로 가설 검증</h3><p>대조군 비교, 월별 상관분석, 검색·뉴스·리뷰 언급량, 서울 생활인구 데이터로 검증했습니다.</p></div>
+    <div class="step"><p class="n">04</p><h3>인사이트 필터링</h3><p>통제할 수 없거나 영향이 약한 요인을 걸러 공략할 문제 하나에 집중했습니다.</p></div>
+  </div>
+  <div class="tbl"><table class="hyp stack">
+    <thead><tr><th>가설</th><th>검증 근거</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td><em>1</em>IP · 푸바오</td><td>푸바오 붐 때 20대는 14개 집단 중 하위권(남 10위 · 여 14위)</td><td><span class="pill off">기각</span></td></tr>
+      <tr><td><em>2</em>이벤트</td><td>외부 IP 이벤트는 검색·뉴스 관심은 컸지만 방문으로 이어지지 않음</td><td><span class="pill off">기각</span></td></tr>
+      <tr><td><em>3</em>날씨</td><td>같은 달끼리 비교하면 기상특보와의 상관이 유의하지 않음</td><td><span class="pill off">기각</span></td></tr>
+      <tr><td><em>4</em>가격</td><td>늘어난 부담은 20대 한 달 여가비의 약 1% (2,000~3,000원)</td><td><span class="pill off">기각</span></td></tr>
+      <tr class="hi"><td><em>5</em>여가 패턴</td><td>20대 발걸음이 성수 등 짧은 체험형 여가로 이동</td><td><span class="pill on">채택</span></td></tr>
+      <tr><td><em>6</em>놀이기구</td><td>신규 기구 개장 후 20대 추정 입장객 −11.8%</td><td><span class="pill off">기각</span></td></tr>
+      <tr><td><em>7</em>대기시간</td><td>120분 이상 재방문 거부 6.7% vs 1.4% (p = 0.056)</td><td><span class="pill">보류</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="sec">
+  <div class="head"><p class="d-eyebrow">03  RESULT</p><h2>20대의 발걸음은 성수로 옮겨 갔고,<br>그래서 짧고 밀도 있는 체험을 제안했습니다.</h2></div>
+  <div class="scroll"><div class="bars ev" style="--h:380px" role="img" aria-label="2024년 대비 2025년 20대 여가 발걸음 변화: 에버랜드 입장객 −23.4%, 더현대 여의동 −12.1%, 서울 전체 주말 −0.1%, 성수동 4개동 +5.2%, 성수 연무장길 +14.5%">
+    <span class="base" style="top:200px"></span>
+    <div class="col" style="--w:9.9%;left:9.95%"><span class="bar" style="top:200px;height:120px;background:#b8c6d3;border-radius:0 0 6px 6px"></span><span class="v" style="top:328px">−23.4%</span><span class="l" style="top:172px">에버랜드 입장객</span></div>
+    <div class="col" style="--w:9.9%;left:29.98%"><span class="bar" style="top:200px;height:62px;background:#b8c6d3;border-radius:0 0 6px 6px"></span><span class="v" style="top:270px">−12.1%</span><span class="l" style="top:172px">더현대 (여의동)</span></div>
+    <div class="col" style="--w:9.9%;left:50%"><span class="bar" style="top:200px;height:4px;background:#b8c6d3;border-radius:0 0 4px 4px"></span><span class="v" style="top:212px">−0.1%</span><span class="l" style="top:172px">서울 전체 주말</span></div>
+    <div class="col" style="--w:9.9%;left:70.03%"><span class="bar" style="top:173px;height:27px;background:var(--mid)"></span><span class="v" style="top:143px">+5.2%</span><span class="l" style="top:210px">성수동 (4개동)</span></div>
+    <div class="col" style="--w:9.9%;left:90.05%"><span class="bar" style="top:126px;height:74px;background:var(--blue)"></span><span class="v" style="top:96px;color:var(--blue)">+14.5%</span><span class="l" style="top:210px">성수 연무장길</span></div>
+  </div></div>
+  <p class="caption">2024 → 2025 20대 여가 발걸음 변화 · 에버랜드는 연간 20대 입장객, 나머지는 서울시 주말 20대 체류 인구</p>
+  <div class="banner"><small>HOW MIGHT WE</small><p>어떻게 하면 20대에게 목적이 분명하고 짧은, 밀도 있는 체험을 제공할 수 있을까?</p></div>
+  <div class="sol-img">
+    <img src="img/everland-vr.jpg" alt="VR 고글을 쓰고 놀이기구를 타는 사람들과 애니메이션 콜라보 예시" loading="lazy">
+    <img src="img/everland-escape.jpg" alt="에버랜드 메가 호러 방탈출 블러드 큐브 포스터" loading="lazy">
+    <img src="img/everland-zipline.jpg" alt="사파리 위를 지나는 짚라인 예시 사진" loading="lazy">
+  </div>
+  <div class="cols" style="--n:3;margin-top:-12px">
+    <div class="box"><p class="lab">해결안 1</p><h3>VR 놀이기구</h3><p>기존 놀이기구에 VR 콘텐츠를 더하고, 시즌별로 20대에게 인기 있는 영화·OTT와 콜라보합니다.</p></div>
+    <div class="box"><p class="lab">해결안 2</p><h3>에버랜드 전체 방탈출</h3><p>방탈출의 무대를 파크 전체로 넓혀, 넓은 공간과 20대의 체험형 트렌드를 함께 살립니다.</p></div>
+    <div class="box"><p class="lab">해결안 3</p><h3>사파리월드 짚라인</h3><p>동물원이라는 에버랜드만의 강점을 살려, 짚라인으로 동물을 위에서 가까이 봅니다.</p></div>
+  </div>
+</section>
+<section class="sec alt" style="gap:24px">
+  <div class="head"><p class="d-eyebrow">LEARNING</p><h2>확실하지 않은 결과는 확실하지 않다고 쓰는 것이<br>분석의 신뢰를 만듭니다.</h2></div>
+  <p class="note">기업 내부 데이터 없이 공공·검색·리뷰 데이터만으로 결론을 내야 했습니다. 가설을 하나씩 기각해 나가는 과정이 오히려 공략할 문제를 좁혀 주었고, 대기시간처럼 경향은 있지만 통계 기준에 못 미친 결과는 ‘보류’로 남겼습니다.</p>
+</section>
+<nav class="pnav" aria-label="프로젝트 이동"><a href="#project-kakao"><small>← 이전 프로젝트</small><b>카카오톡 선물하기 개선 전략</b></a><a href="#projects"><small>다음 프로젝트 →</small><b>프로젝트 목록으로</b></a></nav>
+<p class="d-foot">© 2026 Lenny Kang (강예진)  ·  yeddin486@gmail.com</p>
+</article>
+
+<script>
+{
+  const TITLE = document.title;
+  const home = document.getElementById('home');
+  const views = [...document.querySelectorAll('[data-view]')];
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const v = views.find(x => x.dataset.view === h);
+    if (v) {
+      home.hidden = true;
+      views.forEach(x => { x.hidden = x !== v; });
+      document.title = v.dataset.title + ' · Lenny Kang';
+      window.scrollTo(0, 0);
+      return;
+    }
+    const wasDetail = home.hidden;
+    views.forEach(x => { x.hidden = true; });
+    home.hidden = false;
+    document.title = TITLE;
+    const target = h && h !== 'home' ? document.getElementById(h) : null;
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+    else if (wasDetail || h === 'home') window.scrollTo(0, 0);
+  }
+  for (const a of document.querySelectorAll('a[data-file]')) a.setAttribute('href', a.href);
+  addEventListener('hashchange', route);
+  route();
+  const navs = [...document.querySelectorAll('.nav')];
+  const onScroll = () => { const s = scrollY > 8; navs.forEach(n => n.classList.toggle('scrolled', s)); };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+</script>
+</body>
+</html>
