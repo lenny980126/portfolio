@@ -7,3 +7,8 @@
 - `docs/` — 이력서 · 프로젝트 PDF
 
 GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`
+
+## 분석 (GTM-TCFPC55J → GA4 G-SJRVKMZ8N5)
+
+`js/analytics.js`가 dataLayer로 보내는 이벤트: `virtual_page_view`, `portfolio_click`, `section_view`, `scroll_depth`, `view_engagement`, `section_engagement`, `page_exit`.
+GTM 설정은 `gtm-container.json`을 관리 → 컨테이너 가져오기로 넣으면 됩니다.
